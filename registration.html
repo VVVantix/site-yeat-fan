@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <meta name="description" content="Регистрация на фан-сайте Yeat" />
+    <title>Регистрация — Yeat</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header__container">
+        <div class="logo">
+          <a href="index.html" class="logo__link">
+            <span class="logo__text">YEAT</span>
+          </a>
+        </div>
+        <nav class="nav">
+          <ul class="nav__list" id="navList"></ul>
+        </nav>
+        <div class="burger" id="burger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="auth-container">
+      <div class="auth-form">
+        <h2>Регистрация</h2>
+        <div id="successMessage" class="success-message">Регистрация успешна. Перенаправление...</div>
+        <form id="regForm">
+          <div class="input-group">
+            <label>Имя пользователя</label>
+            <input type="text" id="username" placeholder="Введите имя (мин. 3 символа)" />
+            <p id="nameError" class="error-msg">Имя должно содержать от 3 до 20 символов</p>
+          </div>
+          <div class="input-group">
+            <label>Email</label>
+            <input type="email" id="email" placeholder="example@yeat.com" />
+            <p id="emailError" class="error-msg">Введите корректный email адрес</p>
+          </div>
+          <div class="input-group">
+            <label>Пароль</label>
+            <input type="password" id="password" placeholder="Минимум 6 символов" />
+            <p id="lengthError" class="error-msg">Пароль должен содержать минимум 6 символов</p>
+            <div class="password-strength">
+              <div class="strength-bars">
+                <div class="strength-bar" id="bar1"></div>
+                <div class="strength-bar" id="bar2"></div>
+                <div class="strength-bar" id="bar3"></div>
+              </div>
+              <span class="strength-text" id="strengthText">Сложность пароля</span>
+            </div>
+          </div>
+          <div class="input-group">
+            <label>Подтверждение пароля</label>
+            <input type="password" id="confirmPassword" placeholder="Повторите пароль" />
+            <p id="passError" class="error-msg">Пароли не совпадают</p>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="termsCheckbox" />
+            <span>Я согласен с <a href="#" id="termsLink">условиями обработки данных</a></span>
+          </div>
+          <p id="termsError" class="error-msg">Необходимо согласие с условиями</p>
+
+          <button type="submit" class="btn-reg">Зарегистрироваться</button>
+        </form>
+        <p class="auth-footer">Уже есть аккаунт? <a href="vhod.html">Войти</a></p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__socials">
+          <a href="https://music.yandex.ru/artist/6527372" target="_blank"><i class="fa-brands fa-yandex"></i></a>
+          <a href="https://vk.com/artist/yeat" target="_blank"><i class="fab fa-vk"></i></a>
+        </div>
+        <div class="footer__info">Этот сайт создан в образовательных и исследовательских целях для изучения творчества Yeat — феномена современной музыки.</div>
+        <div class="footer__disclaimer">© 2026 YEAT ARCHIVE • FAN-MADE EDUCATIONAL PROJECT</div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

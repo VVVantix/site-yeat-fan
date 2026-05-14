@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <title>Альбом — Yeat</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  </head>
+  <body class="album-page">
+    <video autoplay muted loop playsinline id="bgVideo">
+      <source src="" type="video/mp4" id="videoSource" />
+    </video>
+    <div class="video-overlay"></div>
+
+    <header class="header">
+      <div class="container header__container">
+        <div class="logo">
+          <a href="index.html" class="logo__link">
+            <span class="logo__text">YEAT</span>
+          </a>
+        </div>
+        <nav class="nav">
+          <ul class="nav__list" id="navList"></ul>
+        </nav>
+        <div class="burger" id="burger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="container album-container fade-in">
+      <div class="album-header">
+        <div class="album-cover-large">
+          <img alt="Cover" id="albumCoverImg" style="display: none" />
+        </div>
+        <div class="album-info-large">
+          <span class="album-type">АЛЬБОМ</span>
+          <h1 id="albumTitle">Название</h1>
+          <p class="album-artist">Yeat</p>
+          <p class="album-year" id="albumYear">202X</p>
+        </div>
+      </div>
+
+      <div class="tracks-container">
+        <h3><i class="fas fa-music"></i> Треки</h3>
+        <ul id="trackList" class="tracklist-apple"></ul>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__socials">
+          <a href="https://music.yandex.ru/artist/6527372" target="_blank"><i class="fa-brands fa-yandex"></i></a>
+          <a href="https://vk.com/artist/yeat" target="_blank"><i class="fab fa-vk"></i></a>
+        </div>
+        <div class="footer__info">Этот сайт создан в образовательных и исследовательских целях для изучения творчества Yeat — феномена современной музыки.</div>
+        <div class="footer__disclaimer">© 2026 YEAT ARCHIVE • FAN-MADE EDUCATIONAL PROJECT</div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

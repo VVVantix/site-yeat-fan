@@ -1,0 +1,259 @@
+/* Админ-панель - простой минималистичный стиль */
+.admin-container {
+  padding: 30px 0;
+  min-height: calc(100vh - 200px);
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #333;
+}
+
+.admin-header h1 {
+  font-size: 28px;
+  color: #fff;
+  font-weight: 600;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  background: #111;
+  border: 1px solid #333;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stat-card i {
+  font-size: 28px;
+  color: #fff;
+}
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #888;
+}
+
+.admin-tabs {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #333;
+  padding-bottom: 10px;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  color: #888;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.tab-btn.active {
+  color: #fff;
+  background: #222;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.table-container {
+  overflow-x: auto;
+  margin-top: 15px;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #111;
+  border: 1px solid #333;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #222;
+}
+
+.admin-table th {
+  background: #1a1a1a;
+  color: #fff;
+  font-weight: 600;
+}
+
+.admin-table td {
+  color: #ccc;
+}
+
+.btn-edit,
+.btn-delete,
+.btn-delete-user {
+  padding: 4px 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  margin: 0 3px;
+}
+
+.btn-edit {
+  background: #333;
+  color: #fff;
+}
+
+.btn-delete,
+.btn-delete-user {
+  background: #3a1a1a;
+  color: #ff6666;
+}
+
+.btn-add {
+  background: #333;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.album-form {
+  background: #111;
+  border: 1px solid #333;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.album-form h3 {
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+.album-form .input-group {
+  margin-bottom: 12px;
+}
+
+.album-form label {
+  display: block;
+  color: #aaa;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.album-form input,
+.album-form textarea {
+  width: 100%;
+  padding: 8px 10px;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  color: #fff;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.btn-save {
+  background: #2a4a2a;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.btn-cancel {
+  background: #333;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.settings-group {
+  background: #111;
+  border: 1px solid #333;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.settings-group h3 {
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+.btn-danger {
+  background: #3a1a1a;
+  color: #ff6666;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+.btn-warning {
+  background: #3a3a1a;
+  color: #ffaa66;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.search-bar {
+  margin-bottom: 15px;
+}
+
+.search-bar input {
+  padding: 8px 12px;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  color: #fff;
+  width: 250px;
+}
+
+.album-thumb img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .admin-tabs {
+    flex-wrap: wrap;
+  }
+}

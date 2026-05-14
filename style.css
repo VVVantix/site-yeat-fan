@@ -1,0 +1,1615 @@
+/* Сброс стандартных отступов и границ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Основные стили body */
+body {
+  background-color: #000000;
+  color: #cccccc;
+  font-family:
+    'Inter',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    sans-serif;
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* Контейнер для ограничения ширины контента */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Стили шапки сайта */
+.header {
+  background: #0a0a0a;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #333333;
+  padding: 16px 0;
+}
+
+/* Контейнер шапки - flex для расположения элементов */
+.header__container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* Стили логотипа */
+.logo__link {
+  text-decoration: none;
+  display: inline-block;
+}
+
+.logo__text {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 12px;
+  color: #ffffff;
+  text-transform: uppercase;
+  display: block;
+}
+
+/* Навигационное меню */
+.nav__list {
+  display: flex;
+  list-style: none;
+  gap: 32px;
+}
+
+/* Стили ссылок в навигации */
+.nav__link {
+  color: #cccccc;
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: 0.2s;
+  padding-bottom: 4px;
+  border-bottom: 1px solid transparent;
+}
+
+/* Эффект при наведении на ссылку */
+.nav__link:hover,
+.nav__link.active {
+  color: #ffffff;
+  border-bottom-color: #ffffff;
+}
+
+/* Бургер-меню для мобильных устройств */
+.burger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+  z-index: 101;
+}
+
+/* Полоски бургер-меню */
+.burger span {
+  width: 25px;
+  height: 2px;
+  background: #cccccc;
+  transition: 0.3s;
+}
+
+/* Анимация бургер-меню при открытии */
+.burger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.burger.active span:nth-child(2) {
+  opacity: 0;
+}
+.burger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Hero-секция с фоновым изображением - ВАЖНО: файл называется zadniifon.jpg (две буквы i) */
+.hero {
+  position: relative;
+  padding: 80px 0 100px;
+  background: url('image/zadniifon.jpg') center/cover no-repeat;
+}
+
+/* Затемнение фонового изображения */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.75);
+  z-index: 1;
+}
+
+/* Контейнер hero-секции поверх затемнения */
+.hero__container {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+/* Контент hero-секции */
+.hero__content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Аватар артиста */
+.artist-avatar {
+  margin-bottom: 24px;
+}
+
+/* Изображение аватара */
+.avatar-img {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid #ffffff;
+}
+
+/* Заголовок hero-секции */
+.hero__title {
+  font-size: 5rem;
+  font-weight: 900;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+/* Контейнер ссылок на музыку */
+.hero-links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+/* Стили ссылок на музыку */
+.hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid #555555;
+  padding: 12px 24px;
+  border-radius: 40px;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+/* Эффект при наведении на ссылки музыки */
+.hero-link:hover {
+  background: #333333;
+  border-color: #ffffff;
+}
+
+/* Общий контейнер для заголовков секций */
+.section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+/* Стили заголовков секций */
+.section-title {
+  font-size: 2.6rem;
+  font-weight: 800;
+  display: inline-block;
+  border-bottom: 2px solid #ffffff;
+  padding-bottom: 8px;
+  letter-spacing: -0.5px;
+  color: #ffffff;
+}
+
+/* Секция "О проекте" */
+.about-section {
+  padding: 80px 0;
+  background: #0a0a0a;
+}
+
+/* Контент секции "О проекте" */
+.about-content {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Текст секции "О проекте" */
+.about-text {
+  color: #cccccc;
+  line-height: 1.8;
+  font-size: 1.1rem;
+}
+
+/* Отступы для абзацев */
+.about-text p {
+  margin-bottom: 20px;
+}
+
+/* Секция преимуществ */
+.advantages-section {
+  padding: 80px 0;
+  background: #000000;
+}
+
+/* Сетка преимуществ */
+.advantages-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  margin-top: 20px;
+}
+
+/* Карточка преимущества */
+.advantage-card {
+  background: #111111;
+  border-radius: 20px;
+  padding: 30px 20px;
+  text-align: center;
+  border: 1px solid #333333;
+  transition: all 0.3s ease;
+}
+
+/* Эффект при наведении на карточку */
+.advantage-card:hover {
+  background: #1a1a1a;
+}
+
+/* Иконка преимущества */
+.advantage-icon {
+  font-size: 48px;
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+/* Заголовок карточки */
+.advantage-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+/* Описание в карточке */
+.advantage-card p {
+  color: #aaaaaa;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Анимация появления при скролле */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+/* Класс для видимого элемента */
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Секция биографии */
+.bio-full {
+  background: #000000;
+  color: #cccccc;
+  padding: 100px 0;
+}
+
+/* Контент биографии с ограничением высоты */
+.bio-full__content {
+  max-height: 600px;
+  overflow: hidden;
+  transition: max-height 1.1s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  line-height: 1.85;
+  text-align: justify;
+  font-size: 1.05rem;
+}
+
+/* Градиент для обрезки текста */
+.bio-full__content::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 140px;
+  background: linear-gradient(transparent, #000000);
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+
+/* Развернутое состояние биографии */
+.bio-full__content.expanded {
+  max-height: 6000px;
+}
+
+/* Скрываем градиент в развернутом состоянии */
+.bio-full__content.expanded::after {
+  opacity: 0;
+}
+
+/* Подзаголовки биографии */
+.bio-subtitle {
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 30px 0 15px 0;
+  display: block;
+  border-left: 3px solid #ffffff;
+  padding-left: 16px;
+}
+
+/* Убираем отступ у первого подзаголовка */
+.bio-subtitle:first-of-type {
+  margin-top: 0;
+}
+
+/* Отступы для абзацев в биографии */
+.bio-full__content p {
+  margin-bottom: 20px;
+}
+
+/* Кнопка "Развернуть биографию" */
+.read-more-btn {
+  display: block;
+  margin: 40px auto 0;
+  color: #ffffff;
+  cursor: pointer;
+  text-align: center;
+  font-weight: 700;
+  background: none;
+  border: 1px solid #555555;
+  padding: 12px 35px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  transition: 0.3s;
+  font-size: 1rem;
+  border-radius: 40px;
+}
+
+/* Эффект при наведении на кнопку */
+.read-more-btn:hover {
+  background: #333333;
+  border-color: #ffffff;
+}
+
+/* Секция коллабораций */
+.collaborations {
+  padding: 80px 0;
+  background: #0a0a0a;
+}
+
+/* Сетка коллабораций */
+.collab__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 32px;
+  margin-top: 20px;
+}
+
+/* Карточка коллаборации */
+.collab-card {
+  background: #111111;
+  border-radius: 28px;
+  overflow: hidden;
+  transition: 0.25s ease;
+  border: 1px solid #333333;
+  padding-bottom: 20px;
+  text-align: center;
+}
+
+/* Эффект при наведении на карточку */
+.collab-card:hover {
+  background: #1a1a1a;
+}
+
+/* Фото в карточке коллаборации */
+.collab-photo {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #1a1a1a;
+  margin: 20px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ffffff;
+}
+
+/* Изображение внутри фото */
+.collab-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Год коллаборации */
+.collab-year {
+  display: inline-block;
+  margin: 16px 20px 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+/* Заголовок карточки коллаборации */
+.collab-card p {
+  margin: 0 20px 6px;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #ffffff;
+}
+
+/* Описание в карточке */
+.collab-card small {
+  display: block;
+  margin: 0 20px;
+  color: #aaaaaa;
+  font-size: 0.75rem;
+}
+
+/* Страница альбома */
+.album-page {
+  background: #000000;
+  min-height: 100vh;
+}
+
+/* Фоновое видео */
+#bgVideo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: -2;
+  pointer-events: none;
+  filter: brightness(0.5);
+}
+
+/* Затемнение для фонового видео */
+.video-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: -1;
+}
+
+/* Контейнер страницы альбома */
+.album-container {
+  position: relative;
+  z-index: 1;
+  padding: 40px 0;
+  min-height: calc(100vh - 150px);
+}
+
+/* Шапка альбома */
+.album-header {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 48px;
+  align-items: flex-end;
+  background: #0a0a0a;
+  border-radius: 28px;
+  padding: 30px;
+  border: 1px solid #333333;
+}
+
+/* Крупная обложка альбома */
+.album-cover-large {
+  width: 220px;
+  height: 220px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #111111;
+  flex-shrink: 0;
+}
+
+/* Изображение обложки */
+.album-cover-large img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Информация об альбоме */
+.album-info-large {
+  flex: 1;
+}
+
+/* Тип альбома */
+.album-info-large .album-type {
+  font-size: 14px;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-bottom: 8px;
+  display: block;
+  letter-spacing: 2px;
+}
+
+/* Название альбома */
+.album-info-large h1 {
+  font-size: 48px;
+  margin-bottom: 8px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+/* Имя артиста */
+.album-artist {
+  font-size: 18px;
+  color: #cccccc;
+}
+
+/* Год выпуска */
+.album-year {
+  font-size: 14px;
+  color: #888888;
+  margin-top: 8px;
+}
+
+/* Контейнер списка треков */
+.tracks-container {
+  background: #0a0a0a;
+  border-radius: 28px;
+  padding: 30px;
+  border: 1px solid #333333;
+}
+
+/* Заголовок списка треков */
+.tracks-container h3 {
+  font-size: 20px;
+  margin-bottom: 20px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Список треков */
+.tracklist-apple {
+  list-style: none;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* Элемент списка треков */
+.tracklist-apple li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid #222222;
+  border-radius: 8px;
+}
+
+/* Эффект при наведении на трек */
+.tracklist-apple li:hover {
+  background: #1a1a1a;
+}
+
+/* Название трека */
+.track-name {
+  font-weight: 500;
+  font-size: 1rem;
+  color: #cccccc;
+}
+
+/* Длительность трека */
+.track-duration {
+  color: #888888;
+  font-size: 0.8rem;
+}
+
+/* Анимация появления */
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 0.8s ease forwards;
+}
+
+/* Ключевые кадры анимации */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Страница продуктов/альбомов */
+.products-page {
+  background: #000000;
+  min-height: 100vh;
+}
+
+/* Сетка продуктов */
+.products__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 32px;
+  padding: 40px 0 80px;
+  justify-items: center;
+}
+
+/* Карточка продукта */
+.product-card {
+  background: #111111;
+  border-radius: 24px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 1px solid #333333;
+  text-align: center;
+  padding-bottom: 24px;
+  width: 100%;
+  max-width: 320px;
+}
+
+/* Эффект при наведении на карточку продукта */
+.product-card:hover {
+  background: #1a1a1a;
+}
+
+/* Контейнер изображения продукта */
+.product-card__image {
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Изображение продукта */
+.product-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+/* Увеличение изображения при наведении */
+.product-card:hover .product-card__image img {
+  transform: scale(1.02);
+}
+
+/* Название продукта */
+.product-card__title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 18px 0 6px;
+  letter-spacing: -0.5px;
+  color: #ffffff;
+}
+
+/* Год выпуска продукта */
+.product-card__year {
+  font-size: 0.85rem;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Подзаголовок продукта */
+.product-card__subtitle {
+  font-size: 0.7rem;
+  color: #aaaaaa;
+  margin-top: 4px;
+}
+
+/* Кнопка деталей */
+.btn-details {
+  background: #333333;
+  color: #ffffff;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+/* Эффект при наведении на кнопку */
+.btn-details:hover {
+  background: #555555;
+}
+
+/* Заголовок страницы */
+.section-header-page {
+  text-align: center;
+  margin: 40px 0 20px;
+}
+
+/* Заголовок h1 на странице */
+.section-header-page h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #ffffff;
+  display: inline-block;
+}
+
+/* Разделительная линия */
+.section-divider {
+  width: 80px;
+  height: 2px;
+  background: #ffffff;
+  margin: 16px auto 0;
+  border-radius: 2px;
+}
+
+/* Контейнер поиска */
+.search-container {
+  max-width: 500px;
+  margin: 0 auto 30px;
+}
+
+/* Поле ввода поиска */
+.search-input {
+  width: 100%;
+  padding: 14px 20px;
+  background: #111111;
+  border: 1px solid #333333;
+  border-radius: 40px;
+  color: #ffffff;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+/* Фокус на поле поиска */
+.search-input:focus {
+  outline: none;
+  border-color: #ffffff;
+  background: #1a1a1a;
+}
+
+/* Подсказка поиска */
+.search-hint {
+  text-align: center;
+  font-size: 12px;
+  color: #ffffff;
+  margin-top: 8px;
+  min-height: 30px;
+}
+
+/* Пагинация */
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 20px 0 50px;
+}
+
+/* Кнопки пагинации */
+.page-btn {
+  background: #111111;
+  border: 1px solid #333333;
+  color: #ffffff;
+  padding: 10px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-weight: 600;
+}
+
+/* Эффект при наведении на кнопки пагинации */
+.page-btn:hover:not(:disabled) {
+  background: #333333;
+  border-color: #ffffff;
+}
+
+/* Отключенные кнопки пагинации */
+.page-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Информация о странице */
+.page-info {
+  color: #888888;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+}
+
+/* Сообщение об отсутствии результатов */
+.no-results {
+  text-align: center;
+  padding: 60px;
+  color: #888888;
+  font-size: 1.2rem;
+  grid-column: 1 / -1;
+}
+
+/* Контейнер страницы авторизации (вход и регистрация) */
+.auth-container {
+  padding: 80px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 200px);
+}
+
+/* Форма авторизации */
+.auth-form {
+  background: #0a0a0a;
+  padding: 40px;
+  border-radius: 28px;
+  width: 100%;
+  max-width: 450px;
+  border: 1px solid #333333;
+  transition: all 0.3s ease;
+}
+
+/* Эффект при наведении на форму */
+.auth-form:hover {
+  border-color: #555555;
+}
+
+/* Заголовок формы */
+.auth-form h2 {
+  font-size: 28px;
+  margin-bottom: 30px;
+  text-align: center;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Сообщение об ошибке входа */
+.error-message {
+  background: #3a1a1a;
+  border: 1px solid #ff6666;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 20px;
+  text-align: center;
+  color: #ff6666;
+  font-size: 14px;
+  display: none;
+}
+
+/* Группа полей ввода */
+.input-group {
+  margin-bottom: 24px;
+  position: relative;
+}
+
+/* Метка поля ввода */
+.input-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #aaaaaa;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Поле ввода */
+.input-group input {
+  width: 100%;
+  padding: 14px 16px;
+  background: #111111;
+  border: 1px solid #333333;
+  border-radius: 16px;
+  color: #ffffff;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+/* Фокус на поле ввода */
+.input-group input:focus {
+  outline: none;
+  border-color: #ffffff;
+  background: #1a1a1a;
+}
+
+/* Сообщение об ошибке валидации */
+.error-msg {
+  color: #ff6666;
+  font-size: 11px;
+  margin-top: 6px;
+  display: none;
+}
+
+/* Видимое сообщение об ошибке */
+.error-msg.visible {
+  display: block;
+}
+
+/* Кнопка входа */
+.btn-login {
+  width: 100%;
+  background: #333333;
+  color: #ffffff;
+  border: none;
+  padding: 14px;
+  border-radius: 40px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 16px;
+  margin-top: 16px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+}
+
+/* Эффект при наведении на кнопку входа */
+.btn-login:hover {
+  background: #555555;
+}
+
+/* Группа чекбокса */
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  margin-bottom: 24px;
+}
+
+/* Чекбокс */
+.checkbox-group input {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #ffffff;
+  margin: 0;
+  padding: 0;
+}
+
+/* Текст чекбокса */
+.checkbox-group span {
+  color: #aaaaaa;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* Ссылка в чекбоксе */
+.checkbox-group span a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* Индикатор сложности пароля */
+.password-strength {
+  margin-top: 8px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+/* Полоски индикатора */
+.strength-bars {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+}
+
+/* Отдельная полоска */
+.strength-bar {
+  height: 3px;
+  flex: 1;
+  background: #333333;
+  border-radius: 3px;
+}
+
+/* Слабый пароль */
+.strength-bar.weak {
+  background: #ff6666;
+}
+
+/* Средний пароль */
+.strength-bar.medium {
+  background: #ffaa66;
+}
+
+/* Сильный пароль */
+.strength-bar.strong {
+  background: #66aa66;
+}
+
+/* Текст сложности пароля */
+.strength-text {
+  color: #888888;
+  font-size: 10px;
+}
+
+/* Кнопка регистрации */
+.btn-reg {
+  width: 100%;
+  background: #333333;
+  color: #ffffff;
+  border: none;
+  padding: 14px;
+  border-radius: 40px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 16px;
+  margin-top: 16px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+}
+
+/* Эффект при наведении на кнопку регистрации */
+.btn-reg:hover {
+  background: #555555;
+}
+
+/* Футер формы */
+.auth-footer {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 14px;
+  color: #888888;
+}
+
+/* Ссылки в футере формы */
+.auth-footer a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Сообщение об успехе */
+.success-message {
+  background: #1a3a1a;
+  border: 1px solid #66aa66;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 20px;
+  text-align: center;
+  color: #66aa66;
+  font-size: 14px;
+  display: none;
+}
+
+/* Контейнер личного кабинета */
+.profile-container {
+  padding: 80px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 200px);
+}
+
+/* Карточка профиля */
+.profile-card {
+  background: #0a0a0a;
+  padding: 40px;
+  border-radius: 28px;
+  width: 100%;
+  max-width: 500px;
+  border: 1px solid #333333;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+/* Эффект при наведении на карточку профиля */
+.profile-card:hover {
+  border-color: #555555;
+}
+
+/* Аватар в профиле */
+.profile-avatar {
+  margin-bottom: 24px;
+  position: relative;
+  display: inline-block;
+}
+
+/* Круг для аватара */
+.avatar-circle {
+  width: 120px;
+  height: 120px;
+  background: #333333;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  font-size: 48px;
+  font-weight: 700;
+  color: #ffffff;
+  text-transform: uppercase;
+  overflow: hidden;
+}
+
+/* Изображение внутри круга аватара */
+.avatar-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Кнопка редактирования аватара */
+.edit-avatar-btn {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  background: #555555;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 2px solid #0a0a0a;
+  transition: 0.3s;
+  font-size: 16px;
+  color: #ffffff;
+}
+
+/* Эффект при наведении на кнопку аватара */
+.edit-avatar-btn:hover {
+  background: #777777;
+}
+
+/* Скрытый input для загрузки аватара */
+#avatarInput {
+  display: none;
+}
+
+/* Имя пользователя в профиле */
+.profile-card h2 {
+  font-size: 28px;
+  margin-bottom: 8px;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Email в профиле */
+.profile-email {
+  color: #aaaaaa;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* Кнопка редактирования информации */
+.edit-info-btn {
+  background: transparent;
+  border: 1px solid #555555;
+  color: #cccccc;
+  padding: 6px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 12px;
+  margin-bottom: 20px;
+  transition: 0.3s;
+}
+
+/* Эффект при наведении на кнопку редактирования */
+.edit-info-btn:hover {
+  background: #333333;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+/* Блок информации профиля */
+.profile-info {
+  background: #111111;
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 30px;
+  text-align: left;
+}
+
+/* Строка информации */
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #222222;
+}
+
+/* Убираем границу у последней строки */
+.info-row:last-child {
+  border-bottom: none;
+}
+
+/* Метка информации */
+.info-label {
+  color: #888888;
+  font-size: 14px;
+}
+
+/* Значение информации */
+.info-value {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* Поле для редактирования */
+.edit-field {
+  display: none;
+  margin-top: 10px;
+  margin-bottom: 15px;
+  animation: fadeIn 0.3s ease;
+}
+
+/* Поле ввода в режиме редактирования */
+.edit-field input {
+  background: #1a1a1a;
+  border: 1px solid #555555;
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: #ffffff;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+/* Кнопки в режиме редактирования */
+.edit-field button {
+  background: #333333;
+  color: #ffffff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  margin-right: 8px;
+  transition: 0.3s;
+}
+
+/* Эффект при наведении на кнопки редактирования */
+.edit-field button:hover {
+  background: #555555;
+}
+
+/* Секция истории действий */
+.history-section {
+  background: #111111;
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 30px;
+  text-align: left;
+}
+
+/* Заголовок секции истории */
+.history-section h3 {
+  color: #ffffff;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+/* Список истории */
+#historyList {
+  color: #aaaaaa;
+  font-size: 13px;
+}
+
+/* Элемент списка истории */
+#historyList p {
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Кнопка выхода */
+.btn-logout {
+  width: 100%;
+  background: transparent;
+  color: #cccccc;
+  border: 1px solid #555555;
+  padding: 14px;
+  border-radius: 40px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+}
+
+/* Эффект при наведении на кнопку выхода */
+.btn-logout:hover {
+  background: #333333;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+/* Дата регистрации */
+.member-since {
+  margin-top: 20px;
+  font-size: 12px;
+  color: #666666;
+}
+
+/* Страница 404 */
+.error-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Контент страницы 404 */
+.error-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+/* Блок ошибки */
+.error-box {
+  text-align: center;
+  max-width: 500px;
+}
+
+/* Код ошибки */
+.error-code {
+  font-size: 120px;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1;
+}
+
+/* Заголовок ошибки */
+.error-title {
+  font-size: 28px;
+  margin: 20px 0 10px;
+  color: #ffffff;
+}
+
+/* Текст ошибки */
+.error-text {
+  color: #aaaaaa;
+  margin-bottom: 30px;
+}
+
+/* Кнопка на странице ошибки */
+.error-btn {
+  display: inline-block;
+  background: #333333;
+  color: #ffffff;
+  border: none;
+  padding: 14px 35px;
+  border-radius: 40px;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  transition: all 0.3s;
+  text-transform: uppercase;
+}
+
+/* Эффект при наведении на кнопку ошибки */
+.error-btn:hover {
+  background: #555555;
+}
+
+/* Футер сайта */
+.footer {
+  background: #0a0a0a;
+  padding: 60px 0;
+  border-top: 1px solid #222222;
+  text-align: center;
+}
+
+/* Социальные иконки в футере */
+.footer__socials {
+  margin-bottom: 30px;
+}
+
+/* Ссылки социальных иконок */
+.footer__socials a {
+  color: #cccccc;
+  font-size: 28px;
+  margin: 0 20px;
+  transition: 0.3s;
+  display: inline-block;
+}
+
+/* Эффект при наведении на социальные иконки */
+.footer__socials a:hover {
+  color: #ffffff;
+}
+
+/* Информация в футере */
+.footer__info {
+  max-width: 700px;
+  margin: 0 auto;
+  color: #888888;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Отказ от ответственности */
+.footer__disclaimer {
+  margin-top: 25px;
+  color: #444444;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Адаптивность для планшетов */
+@media (max-width: 992px) {
+  .advantages-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+  .hero__title {
+    font-size: 3rem;
+    letter-spacing: 4px;
+  }
+  .section-title {
+    font-size: 2rem;
+  }
+  .nav__list {
+    gap: 18px;
+  }
+  .logo__text {
+    font-size: 26px;
+    letter-spacing: 8px;
+  }
+  .collab__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bio-full__content {
+    font-size: 0.95rem;
+  }
+  .collab-photo {
+    width: 110px;
+    height: 110px;
+  }
+  .album-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+  }
+  .album-info-large h1 {
+    font-size: 32px;
+  }
+  .album-cover-large {
+    width: 160px;
+    height: 160px;
+  }
+  .products__grid {
+    gap: 20px;
+    padding: 20px 0 40px;
+  }
+  .product-card__title {
+    font-size: 1.2rem;
+  }
+  .section-header-page h1 {
+    font-size: 2.2rem;
+  }
+  .burger {
+    display: flex;
+  }
+  .nav__list {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    height: 100vh;
+    background: #0a0a0a;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s;
+    z-index: 100;
+    gap: 30px;
+  }
+  .nav__list.active {
+    right: 0;
+  }
+  .advantages-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-section,
+  .advantages-section {
+    padding: 50px 0;
+  }
+  .auth-container,
+  .profile-container {
+    padding: 40px 16px;
+  }
+  .auth-form,
+  .profile-card {
+    padding: 30px 20px;
+  }
+  .auth-form h2,
+  .profile-card h2 {
+    font-size: 24px;
+  }
+  .error-code {
+    font-size: 80px;
+  }
+  .error-title {
+    font-size: 22px;
+  }
+  .hero-link {
+    padding: 8px 16px;
+    font-size: 12px;
+  }
+}
+
+/* Адаптивность для маленьких телефонов */
+@media (max-width: 540px) {
+  .collab__grid {
+    grid-template-columns: 1fr;
+  }
+  .header__container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .hero__title {
+    font-size: 2.5rem;
+    letter-spacing: 3px;
+  }
+  .avatar-img {
+    width: 120px;
+    height: 120px;
+  }
+  .collab-photo {
+    width: 100px;
+    height: 100px;
+  }
+  .avatar-circle {
+    width: 90px;
+    height: 90px;
+    font-size: 36px;
+  }
+  .edit-avatar-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+  }
+  .hero-link {
+    padding: 6px 12px;
+    font-size: 10px;
+  }
+  .hero-link i {
+    font-size: 12px;
+  }
+}
+
+/* Ключевые кадры анимации появления */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

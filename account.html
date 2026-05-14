@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <meta name="description" content="Личный кабинет на фан-сайте Yeat" />
+    <title>Аккаунт — Yeat</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header__container">
+        <div class="logo">
+          <a href="index.html" class="logo__link">
+            <span class="logo__text">YEAT</span>
+          </a>
+        </div>
+        <nav class="nav">
+          <ul class="nav__list" id="navList"></ul>
+        </nav>
+        <div class="burger" id="burger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="profile-container">
+      <div class="profile-card">
+        <div class="profile-avatar">
+          <div class="avatar-circle" id="avatarContainer">
+            <span id="avatarInitials">YE</span>
+          </div>
+          <div class="edit-avatar-btn" id="editAvatarBtn" title="Сменить аватар">
+            <i class="fas fa-camera"></i>
+          </div>
+          <input type="file" id="avatarInput" accept="image/jpeg,image/png,image/gif,image/webp" />
+        </div>
+        <h2 id="userName">Загрузка...</h2>
+        <p class="profile-email" id="userEmail">user@example.com</p>
+        <button class="edit-info-btn" id="editInfoBtn">Редактировать профиль</button>
+
+        <div class="profile-info">
+          <div class="info-row">
+            <span class="info-label">Имя пользователя</span>
+            <span class="info-value" id="profileUsername">—</span>
+          </div>
+          <div class="edit-field" id="editUsernameField">
+            <input type="text" id="newUsername" placeholder="Новое имя" />
+            <button id="saveUsernameBtn">Сохранить</button>
+            <button id="cancelUsernameBtn">Отмена</button>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Email</span>
+            <span class="info-value" id="profileEmail">—</span>
+          </div>
+          <div class="edit-field" id="editEmailField">
+            <input type="email" id="newEmail" placeholder="Новый email" />
+            <button id="saveEmailBtn">Сохранить</button>
+            <button id="cancelEmailBtn">Отмена</button>
+          </div>
+        </div>
+
+        <button class="btn-logout" id="logoutBtn">Выйти из аккаунта</button>
+        <p class="member-since" id="memberSince"></p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__socials">
+          <a href="https://music.yandex.ru/artist/6527372" target="_blank"><i class="fa-brands fa-yandex"></i></a>
+          <a href="https://vk.com/artist/yeat" target="_blank"><i class="fab fa-vk"></i></a>
+        </div>
+        <div class="footer__info">Этот сайт создан в образовательных и исследовательских целях для изучения творчества Yeat — феномена современной музыки.</div>
+        <div class="footer__disclaimer">© 2026 YEAT ARCHIVE • FAN-MADE EDUCATIONAL PROJECT</div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

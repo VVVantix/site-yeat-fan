@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <meta name="description" content="Вход на фан-сайт Yeat" />
+    <title>Вход — Yeat</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header__container">
+        <div class="logo">
+          <a href="index.html" class="logo__link">
+            <span class="logo__text">YEAT</span>
+          </a>
+        </div>
+        <nav class="nav">
+          <ul class="nav__list" id="navList">
+            <li><a href="index.html" class="nav__link">Главная</a></li>
+            <li><a href="products.html" class="nav__link">Альбомы</a></li>
+            <li><a href="account.html" class="nav__link">Аккаунт</a></li>
+            <li><a href="registration.html" class="nav__link">Регистрация</a></li>
+          </ul>
+        </nav>
+        <div class="burger" id="burger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="auth-container">
+      <div class="auth-form">
+        <h2>Вход в аккаунт</h2>
+        <div id="successMessage" class="success-message">Вход выполнен успешно! Перенаправление...</div>
+        <div id="errorMessage" class="error-message">Неверный email или пароль</div>
+        <form id="loginForm">
+          <div class="input-group">
+            <label>Email или Логин</label>
+            <!-- ГЛАВНОЕ ИСПРАВЛЕНИЕ: type="email" меняем на type="text" -->
+            <input type="text" id="email" placeholder="example@yeat.com или admin" />
+            <p id="emailError" class="error-msg">Введите корректный email или admin</p>
+          </div>
+          <div class="input-group">
+            <label>Пароль</label>
+            <input type="password" id="password" placeholder="Введите пароль" />
+            <p id="passError" class="error-msg">Введите пароль</p>
+          </div>
+          <button type="submit" class="btn-login">Войти</button>
+        </form>
+        <p class="auth-footer">Нет аккаунта? <a href="registration.html">Зарегистрироваться</a></p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__socials">
+          <a href="https://music.yandex.ru/artist/6527372" target="_blank"><i class="fa-brands fa-yandex"></i></a>
+          <a href="https://vk.com/artist/yeat" target="_blank"><i class="fab fa-vk"></i></a>
+        </div>
+        <div class="footer__info">Этот сайт создан в образовательных и исследовательских целях для изучения творчества Yeat — феномена современной музыки.</div>
+        <div class="footer__disclaimer">© 2026 YEAT ARCHIVE • FAN-MADE EDUCATIONAL PROJECT</div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
